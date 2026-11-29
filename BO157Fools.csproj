@@ -25,6 +25,15 @@
     <EmbeddedResource Include="Resources\Characters\23\23OW.png" />
     <None Remove="Resources\Characters\23\23Unlocked.png" />
     <EmbeddedResource Include="Resources\Characters\23\23Unlocked.png" />
+    <None Remove="Resources\Items\DeathCoin.png" />
+    <EmbeddedResource Include="Resources\Items\DeathCoin.png" />
+    <Compile Remove="Audio\**" />
+    <EmbeddedResource Remove="Audio\**" />
+    <None Remove="Audio\**" />
+    <None Remove="FMODAssets\Desktop\157Fools.bank" />
+    <EmbeddedResource Include="FMODAssets\Desktop\157Fools.bank" />
+    <None Remove="FMODAssets\Desktop\157Fools.strings.bank" />
+    <EmbeddedResource Include="FMODAssets\Desktop\157Fools.strings.bank" />
   </ItemGroup>
 
   <ItemGroup>
@@ -69,6 +78,9 @@
     </Reference>
     <Reference Include="Pentacle">
       <HintPath>..\Pentacle\bin\Debug\netstandard2.0\Pentacle.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\References\Unity\Unity.TextMeshPro.dll</HintPath>
     </Reference>
     <Reference Include="YarnSpinner">
       <HintPath>..\References\Unity\YarnSpinner.dll</HintPath>

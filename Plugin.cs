@@ -25,16 +25,20 @@ namespace BO157Fools
         {
             HarmonyInstance.PatchAll();
             
+            AdvancedResourceLoader.LoadFMODBankFromResource("157Fools.bank");
+            AdvancedResourceLoader.LoadFMODBankFromResource("157Fools.strings.bank");
+            
             // Characters
             Wreath.Init();
             F23.Init();
             Halcyon.Init();
 
             // Items
-            //OldBleach.Init();
-            //TrueZeal.Init();
-            //Item19.Init();
-            //KillingMachine.Init();
+            // OldBleach.Init();
+            // TrueZeal.Init();
+            // Item19.Init();
+            // KillingMachine.Init();
+            // DeathCoin.Init();
 
             FreeFoolEvents.Init();
         }
