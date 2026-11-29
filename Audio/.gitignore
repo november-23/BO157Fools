@@ -1,0 +1,6 @@
+# Override Visual Studio gitignore
+!*
+
+# FMOD gitignore
+.[Cc]ache/
+.[Uu]ser/
