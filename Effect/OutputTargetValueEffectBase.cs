@@ -23,5 +23,21 @@ namespace BO157Fools.Effect
         }
 
         public abstract int GetValue(IUnit unit, TargetSlotInfo target, CombatStats stats, IUnit caster, bool areTargetSlots, int entryVariable);
+
+        protected static T Create<T>() where T : OutputTargetValueEffectBase
+        {
+            var e = CreateScriptable<T>();
+
+            return e;
+        }
+
+        /*
+        public static EffectSO Create()
+        {
+            var e = Create<CLASSNAME>();
+
+            return e;
+        }
+        */
     }
 }

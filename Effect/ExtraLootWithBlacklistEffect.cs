@@ -18,5 +18,15 @@ namespace BO157Fools.Effect
 
             return exitAmount > 0;
         }
+
+        public static EffectSO Create(bool treasure, List<string> blacklist, bool getLocked = false)
+        {
+            var e = CreateScriptable<ExtraLootWithBlacklistEffect>();
+            e.treasure = treasure;
+            e.blacklist = blacklist;
+            e.getLocked = getLocked;
+
+            return e;
+        }
     }
 }

@@ -10,5 +10,7 @@ namespace BO157Fools.Effect
         {
             return target.DamagedThisTurn();
         }
+    
+        public static EffectSO Create(bool allTargetsSuccessful = false) => Create<CheckTargetsDamagedThisTurn>(allTargetsSuccessful);
     }
 }

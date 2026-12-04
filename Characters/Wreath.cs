@@ -62,7 +62,7 @@ namespace BO157Fools.Characters
                 .SetVisuals(Visuals.Writhe, Targeting.Slot_Front)
                 .SetEffects(
                 [
-                    Effects.GenerateEffect(CreateScriptable<CheckTargetsDamagedThisTurn>(), 0, Targeting.Slot_Front),
+                    Effects.GenerateEffect(CheckTargetsDamagedThisTurn.Create(), 0, Targeting.Slot_Front),
                     Effects.GenerateEffect(CommonEffects.Damage, abilityCDamage, Targeting.Slot_Front),
 
                     ..abilityCTargetRightIfNoLeft ?

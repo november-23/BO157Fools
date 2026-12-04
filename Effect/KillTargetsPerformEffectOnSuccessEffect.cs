@@ -33,5 +33,14 @@ namespace BO157Fools.Effect
 
             return exitAmount > 0;
         }
+
+        public static EffectSO Create(List<EffectInfo> effects, bool startResultIsKilledRank = false)
+        {
+            var e = CreateScriptable<KillTargetsPerformEffectOnSuccessEffect>();
+            e.effects = effects ?? [];
+            e.startResultIsKilledRank = startResultIsKilledRank;
+
+            return e;
+        }
     }
 }

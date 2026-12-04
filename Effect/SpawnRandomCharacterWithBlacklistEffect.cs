@@ -6,10 +6,10 @@ namespace BO157Fools.Effect
     public class SpawnRandomCharacterWithBlacklistEffect : EffectSO
     {
         public List<string> blacklist = [];
-        public bool permanent = false;
-        public NameAdditionLocID nameAddition = NameAdditionLocID.NameAdditionNone;
         public int rank = 0;
         public bool rankIsPreviousExit = false;
+        public bool permanent = false;
+        public NameAdditionLocID nameAddition = NameAdditionLocID.NameAdditionNone;
 
         public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
         {
@@ -54,6 +54,18 @@ namespace BO157Fools.Effect
             }
 
             return result;
+        }
+
+        public static EffectSO Create(List<string> blacklist, int rank = 0, bool rankIsPreviousExit = false, bool permanent = false, NameAdditionLocID nameAddition = NameAdditionLocID.NameAdditionNone)
+        {
+            var e = CreateScriptable<SpawnRandomCharacterWithBlacklistEffect>();
+            e.blacklist = blacklist ?? [];
+            e.rank = rank;
+            e.rankIsPreviousExit = rankIsPreviousExit;
+            e.permanent = permanent;
+            e.nameAddition = nameAddition;
+
+            return e;
         }
     }
 }

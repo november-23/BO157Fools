@@ -10,5 +10,7 @@ namespace BO157Fools.Effect
         {
             return target.CurrentHealth >= target.MaximumHealth;
         }
+
+        public static EffectSO Create(bool allTargetsSuccessful = false) => Create<CheckTargetsAtMaxHealthEffect>(allTargetsSuccessful);
     }
 }

@@ -6,8 +6,8 @@ namespace BO157Fools.Effect
 {
     public class ExtraLootListWithBlacklistEffect : EffectSO
     {
-        public List<string> blacklist = [];
         public ExtraLootListEffect lootPool;
+        public List<string> blacklist;
 
         public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
         {
@@ -108,6 +108,15 @@ namespace BO157Fools.Effect
             }
 
             return exitAmount > 0;
+        }
+
+        public static EffectSO Create(ExtraLootListEffect lootPool, List<string> blacklist)
+        {
+            var e = CreateScriptable<ExtraLootListWithBlacklistEffect>();
+            e.lootPool = lootPool;
+            e.blacklist = blacklist ?? [];
+
+            return e;
         }
     }
 }

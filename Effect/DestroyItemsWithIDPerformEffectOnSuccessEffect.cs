@@ -35,5 +35,14 @@ namespace BO157Fools.Effect
 
             return exitAmount > 0;
         }
+
+        public static EffectSO Create(List<string> itemIDs, List<EffectInfo> effects)
+        {
+            var e = CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>();
+            e.itemIDs = itemIDs ?? [];
+            e.effects = effects ?? [];
+
+            return e;
+        }
     }
 }

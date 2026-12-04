@@ -38,5 +38,22 @@ namespace BO157Fools.Effect
         }
 
         public abstract bool CheckUnit(IUnit target, CombatStats stats, IUnit caster, bool areTagetSlots, int entryVariable);
+
+        protected static T Create<T>(bool allTargetsSuccessful = false) where T : CheckTargetsEffectBase
+        {
+            var e = CreateScriptable<T>();
+            e.allTargetsSuccessful = allTargetsSuccessful;
+
+            return e;
+        }
+
+        /*
+        public static EffectSO Create(bool allTargetsSuccessful = false)
+        {
+            var e = Create<CLASSNAME>(allTargetsSuccessful);
+
+            return e;
+        }
+        */
     }
 }

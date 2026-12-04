@@ -4,29 +4,21 @@ using System.Text;
 
 namespace BO157Fools.Effect
 {
-    public class DamageByEntryOrPrevExitIfFullHealth : EffectSO
+    public class DamageByEntryOrPrevExitIfFullHealth : CustomDamageEffectBase
     {
-        public override bool PerformEffect(CombatStats stats, IUnit caster, TargetSlotInfo[] targets, bool areTargetSlots, int entryVariable, out int exitAmount)
+        public override int BaseDamageAmount(IUnit unit, TargetSlotInfo target, CombatStats stats, IUnit caster, bool areTargetSlots, int entryVariable, bool indirect)
         {
-            exitAmount = 0;
+            if (unit.CurrentHealth >= unit.MaximumHealth)
+                return PreviousExitValue;
+            else
+                return entryVariable;
+        }
 
-            foreach(var t in targets)
-            {
-                if(!t.HasUnit)
-                    continue;
+        public static EffectSO Create(bool indirect = false, bool usePreviousExit = false, bool successOnKill = false, bool ignoreShield = false, string deathType = nameof(DeathType_GameIDs.Basic), string specialDamage = "")
+        {
+            var e = Create<DamageByEntryOrPrevExitIfFullHealth>(indirect, usePreviousExit, successOnKill, ignoreShield, deathType, specialDamage);
 
-                var amt = entryVariable;
-                if (t.Unit.CurrentHealth >= t.Unit.MaximumHealth)
-                    amt = PreviousExitValue;
-                amt = caster.WillApplyDamage(amt, t.Unit);
-
-                exitAmount += t.Unit.Damage(amt, caster, DeathType_GameIDs.Basic.ToString(), t.TargetOffset(areTargetSlots)).damageAmount;
-            }
-
-            if(exitAmount > 0)
-                caster.DidApplyDamage(exitAmount);
-
-            return exitAmount > 0;
+            return e;
         }
     }
 }

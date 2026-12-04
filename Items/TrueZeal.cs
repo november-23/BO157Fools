@@ -48,32 +48,13 @@ namespace BO157Fools.Items
                 ID
             };
 
-            var genTreasure = Effects.GenerateEffect(CreateScriptable<ExtraLootWithBlacklistEffect>(x =>
-            {
-                x.blacklist = itemBlacklist;
-                x.treasure = true;
-            }), 1);
-            var genShop = Effects.GenerateEffect(CreateScriptable<ExtraLootWithBlacklistEffect>(x =>
-            {
-                x.blacklist = itemBlacklist;
-                x.treasure = false;
-            }), 1);
-            var genFish = Effects.GenerateEffect(CreateScriptable<ExtraLootListWithBlacklistEffect>(x =>
-            {
-                x.blacklist = itemBlacklist;
-                x.lootPool = ItemUtils.GetLootPool(PoolList_GameIDs.CanOfWorms_WelsCatfish.ToString());
-            }), 1);
+            var genTreasure = Effects.GenerateEffect(ExtraLootWithBlacklistEffect.Create(true, itemBlacklist), 1);
+            var genShop = Effects.GenerateEffect(ExtraLootWithBlacklistEffect.Create(false, itemBlacklist), 1);
+            var genFish = Effects.GenerateEffect(ExtraLootListWithBlacklistEffect.Create(ItemUtils.GetLootPool(PoolList_GameIDs.CanOfWorms_WelsCatfish.ToString()), itemBlacklist), 1);
             var genBleach = Effects.GenerateEffect(CreateScriptable<ExtraLootOptionsEffect>(x => x._itemName = OldBleach.ID));
             var genZeal = Effects.GenerateEffect(CreateScriptable<ExtraLootOptionsEffect>(x => x._itemName = ID));
 
-            var spawnRandomChar = Effects.GenerateEffect(CreateScriptable<SpawnRandomCharacterWithBlacklistEffect>(x =>
-            {
-                x.blacklist = charBlacklist;
-
-                x.rankIsPreviousExit = true;
-                x.nameAddition = NameAdditionLocID.NameAdditionNone;
-                x.permanent = true;
-            }), 1);
+            var spawnRandomChar = Effects.GenerateEffect(SpawnRandomCharacterWithBlacklistEffect.Create(charBlacklist, rankIsPreviousExit: true, permanent: true), 1);
             var spawnSepulchre = Effects.GenerateEffect(CreateScriptable<SpawnEnemyAnywhereEffect>(x =>
             {
                 x.enemy = LoadEnemy("Sepulchre_EN");
@@ -91,46 +72,27 @@ namespace BO157Fools.Items
 
                     effect = new PerformEffectTriggerEffect(new()
                     {
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = ["SacredShrub_TW", "RoyalPine_TW", "ArachnidAphrodisiac_TW"];
-                            x.effects = [genTreasure];
-                        }), 0, Targeting.AllUnits),
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = ["WailingWhistle_SW"];
-                            x.effects = [genBleach];
-                        }), 0, Targeting.AllUnits),
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = ["ClothCock_SW", "GiftBox_SW", "BurnBottleBatch_SW"];
-                            x.effects = [genShop];
-                        }), 0, Targeting.AllUnits),
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = ["Coelacanth_ExtraW"];
-                            x.effects = [genFish];
-                        }), 0, Targeting.AllUnits),
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = ["TrueZeal_TW", "TrueZeal_SW", "TrueZeal_ExtraW"];
-                            x.effects = [genZeal];
-                        }), 0, Targeting.AllUnits),
-                        Effects.GenerateEffect(CreateScriptable<DestroyItemsWithIDPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.itemIDs = [item.name];
-                            x.effects = [genTreasure];
-                        }), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            ["SacredShrub_TW", "RoyalPine_TW", "ArachnidAphrodisiac_TW"],
+                            [genTreasure]), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            ["WailingWhistle_SW"],
+                            [genBleach]), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            ["ClothCock_SW", "GiftBox_SW", "BurnBottleBatch_SW"],
+                            [genShop]), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            ["Coelacanth_ExtraW"],
+                            [genFish]), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            ["TrueZeal_TW", "TrueZeal_SW", "TrueZeal_ExtraW"],
+                            [genZeal]), 0, Targeting.AllUnits),
+                        Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
+                            [ID],
+                            [genTreasure]), 0, Targeting.AllUnits),
 
-                        Effects.GenerateEffect(CreateScriptable<KillTargetsPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.effects = [spawnRandomChar];
-                            x.startResultIsKilledRank = true;
-                        }), 0, Targeting.AllUnits.FilterUnitByEntityID(Entity_GameIDs.ShellyK.ToString(), Entity_GameIDs.Formosus.ToString())),
-                        Effects.GenerateEffect(CreateScriptable<KillTargetsPerformEffectOnSuccessEffect>(x =>
-                        {
-                            x.effects = [spawnSepulchre];
-                        }), 0, Targeting.AllUnits.FilterUnitByEntityID("CadaverSynod_EN")),
+                        Effects.GenerateEffect(KillTargetsPerformEffectOnSuccessEffect.Create([spawnRandomChar], true), 0, Targeting.AllUnits.FilterUnitByEntityID(Entity_GameIDs.ShellyK.ToString(), Entity_GameIDs.Formosus.ToString())),
+                        Effects.GenerateEffect(KillTargetsPerformEffectOnSuccessEffect.Create([spawnSepulchre]), 0, Targeting.AllUnits.FilterUnitByEntityID("CadaverSynod_EN")),
 
                         Effects.GenerateEffect(CreateScriptable<FleeTargetEffect>(), 0, Targeting.AllUnits.FilterUnitByEntityID(Entity_GameIDs.Gospel.ToString()))
                     })

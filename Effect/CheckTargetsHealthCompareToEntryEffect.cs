@@ -6,11 +6,19 @@ namespace BO157Fools.Effect
 {
     public class CheckTargetsHealthCompareToEntryEffect : CheckTargetsEffectBase
     {
-        public IntComparison comparison = IntComparison.LessThanOrEqual;
+        public IntComparison comparison;
 
         public override bool CheckUnit(IUnit target, CombatStats stats, IUnit caster, bool areTagetSlots, int entryVariable)
         {
             return CompareInts(target.CurrentHealth, entryVariable, comparison);
+        }
+
+        public static EffectSO Create(IntComparison comparison, bool allTargetsSuccessful = false)
+        {
+            var e = Create<CheckTargetsHealthCompareToEntryEffect>(allTargetsSuccessful);
+            e.comparison = comparison;
+
+            return e;
         }
     }
 }

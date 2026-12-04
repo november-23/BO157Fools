@@ -10,5 +10,7 @@ namespace BO157Fools.Effect
         {
             return unit.LastDamage();
         }
+
+        public static EffectSO Create() => Create<OutputTargetLastDamageEffect>();
     }
 }
