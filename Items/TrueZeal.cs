@@ -12,7 +12,7 @@ namespace BO157Fools.Items
         {
             var name = "True Zeal";
             var flav = "\"Talia plagiarized my mod.\"";
-            var desc = "At the start of combat, destroy all Sacred Shrubs, Royal Pines, Arachnid Aphrodisiacs, Wailing Whistles, Cloth Cocks, Gift Box!es, Burn-Bottle Batches, Coelacanths, Little Clown Dolls, Abused Clown Dolls and True Zeals and instantly kills all Shelly K.s, Formosuses and Cadaver Synods. Produce a shop item for each shop item destroyed, a treasure item for each treasure item destroyed and a fish item for each fish item destroyed. Spawn a permanent party member for each party member killed and an enemy for each enemy killed.";
+            var desc = "At the start of combat, destroy all Sacred Shrubs, Royal Pines, Arachnid Aphrodisiacs, Wailing Whistles, Cloth Cocks, Gift Box!es, Burn-Bottle Batches, Coelacanths, Little Clown Dolls, Abused Clown Dolls and True Zeals and instantly kill all Shelly K.s, Formosuses and Cadaver Synods. Produce a shop item for each shop item destroyed, a treasure item for each treasure item destroyed and a fish item for each fish item destroyed. Spawn a permanent party member for each party member killed and an enemy for each enemy killed.";
 
             var item = NewItem<MultiCustomTriggerEffectWearable>(ID)
                 .SetBasicInformation(name, flav, desc, "TrueZeal")
@@ -43,8 +43,6 @@ namespace BO157Fools.Items
                 "LittleClownDoll_ExtraW",
                 "AbusedClownDoll_ExtraW",
                 "TrueZeal_TW",
-                "TrueZeal_SW",
-                "TrueZeal_ExtraW",
                 ID
             };
 
@@ -85,7 +83,7 @@ namespace BO157Fools.Items
                             ["Coelacanth_ExtraW"],
                             [genFish]), 0, Targeting.AllUnits),
                         Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
-                            ["TrueZeal_TW", "TrueZeal_SW", "TrueZeal_ExtraW"],
+                            ["TrueZeal_TW"],
                             [genZeal]), 0, Targeting.AllUnits),
                         Effects.GenerateEffect(DestroyItemsWithIDPerformEffectOnSuccessEffect.Create(
                             [ID],
