@@ -4,6 +4,7 @@ global using BO157Fools.Effect;
 global using BO157Fools.Misc;
 global using BO157Fools.Tools;
 global using BO157Fools.TriggerEffects;
+global using BO157Fools.Conditions.Effector;
 
 global using static BO157Fools.Tools.LocalCombatTools;
 global using static BO157Fools.Tools.LocalAbilityTools;

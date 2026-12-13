@@ -5,14 +5,12 @@ using System.Text;
 namespace BO157Fools.CustomTrigger.Patches
 {
     [HarmonyPatch]
-    internal static class OnAnyoneBeingDamaged
+    internal static class OnTargetBeingDamaged
     {
-        private static MethodInfo oabd_te = AccessTools.Method(typeof(OnAnyoneBeingDamaged), nameof(OnAnyoneBeingDamaged_TriggerEvent));
-
         [HarmonyPatch(typeof(EnemyCombat), nameof(EnemyCombat.Damage))]
         [HarmonyPatch(typeof(CharacterCombat), nameof(CharacterCombat.Damage))]
         [HarmonyILManipulator]
-        private static void OnAnyoneBeingDamaged_Transpiler(ILContext ctx)
+        private static void OnTargetBeingDamaged_Transpiler(ILContext ctx)
         {
             var crs = new ILCursor(ctx);
 
@@ -20,12 +18,13 @@ namespace BO157Fools.CustomTrigger.Patches
                 return;
 
             crs.Emit(OpCodes.Ldloc_2);
-            crs.Emit(OpCodes.Call, oabd_te);
+            crs.EmitStaticDelegate(OnTargetBeingDamaged_TriggerEvent);
         }
 
-        private static void OnAnyoneBeingDamaged_TriggerEvent(DamageReceivedValueChangeException ex)
+        private static void OnTargetBeingDamaged_TriggerEvent(DamageReceivedValueChangeException ex)
         {
-            CombatManager.Instance.ProcessImmediateAction(new TriggerUnitGeneralEventAction(LocalCustomTriggers.OnAnyoneBeingDamaged, ex));
+            if (ex.possibleSourceUnit is IUnit attacker)
+                CombatManager.Instance.PostNotification(LocalCustomTriggers.OnTargetBeingDamaged, attacker, ex);
         }
     }
 }

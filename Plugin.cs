@@ -34,11 +34,11 @@ namespace BO157Fools
             // Halcyon.Init();
 
             // Items
-            // OldBleach.Init();
-            // TrueZeal.Init();
-            // Item19.Init();
             // KillingMachine.Init();
+            // Item19.Init();
             // DeathCoin.Init();
+            // TrueZeal.Init();
+            // OldBleach.Init();
 
             FreeFoolEvents.Init();
         }
