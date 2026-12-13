@@ -4,19 +4,19 @@ namespace BO157Fools.Items
 {
     public static class DeathCoin
     {
-        public static readonly string ID = "DeathCoin_TW".Prefix();
+        public static readonly string ID = "DeathCoin_SW".Prefix();
         public static readonly string DamageType = "Dmg_DeathCoin".Prefix();
 
         public static void Init()
         {
             var name = "Death Coin";
             var flav = "\"From Five Nights at Frickbear's 3.\"";
-            var desc = "At the start of combat, deal an incredible amount of damage to Nowak.\nAt the end of combat, gain 1 coin.";
+            var desc = "At the start of combat, deal an incredible amount of damage to all Nowaks.\nAt the end of combat, gain 1 coin.";
 
             var item = NewItem<MultiCustomTriggerEffectWearable>(ID)
                 .SetBasicInformation(name, flav, desc, "DeathCoin")
-                .SetPrice(10)
-                .AddToTreasure();
+                .SetPrice(5)
+                .AddToShop();
 
             LoadedDBsHandler.CombatDB.AddNewTextColor(DamageType, new()
             {
@@ -26,6 +26,8 @@ namespace BO157Fools.Items
                 bottomLeft = Color.red,
             });
             LoadedDBsHandler.CombatDB.AddNewSound(DamageType, "event:/157Fools/DeathCoin");
+
+            var targeting = Targeting.AllUnits.FilterUnitByEntityID(Entity_GameIDs.Nowak.ToString()).Join(Targeting.AllUnits.FilterUnitByMainCharacter(true));
             item.SetTriggerEffects(new()
             {
                 new()
@@ -36,11 +38,11 @@ namespace BO157Fools.Items
                     
                     effect = new PerformEffectTriggerEffect(new()
                     {
-                        Effects.GenerateEffect(DamageWithCustomDamageTypeEffect.Create(DamageType), 1987, Targeting.AllUnits.FilterUnitByEntityID(Entity_GameIDs.Nowak.ToString()))
+                        Effects.GenerateEffect(DamageWithCustomDamageTypeEffect.Create(DamageType), 1987, targeting)
                     }),
                     conditions = new()
                     {
-                        IsEntityOnFieldEffectorCondition.Create(Entity_GameIDs.Nowak.ToString(), true)
+                        AnyTargetsOnFieldEffectorCondition.Create(targeting, true, true)
                     }
                 },
                 new()

@@ -42,5 +42,14 @@ namespace BO157Fools.Tools
             insightData = dat;
             return true;
         }
+
+        public static bool IsMainCharacter(this IUnit unit)
+        {
+            return unit switch
+            {
+                IEffectorChecks checks => checks.IsMainCharacter,
+                _ => false
+            };
+        }
     }
 }

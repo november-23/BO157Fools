@@ -110,6 +110,15 @@ namespace BO157Fools.Tools
             return f;
         }
 
+        public static BaseCombatTargettingSO FilterUnitByMainCharacter(this BaseCombatTargettingSO orig, bool mustBeMainCharacter)
+        {
+            var f = CreateScriptable<UnitFilterByMainCharacterTargeting>();
+            f.orig = orig;
+            f.mustBeMainCharcter = mustBeMainCharacter;
+
+            return f;
+        }
+
         public static BaseCombatTargettingSO FilterTargetByFieldEffect(this BaseCombatTargettingSO orig, FieldEffect_SO field, bool needsToHaveField = true)
         {
             var f = CreateScriptable<TargetFilterByFieldEffectTargeting>();
