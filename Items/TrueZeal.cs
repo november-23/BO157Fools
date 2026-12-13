@@ -6,7 +6,7 @@ namespace BO157Fools.Items
 {
     public static class TrueZeal
     {
-        public static readonly string ID = "TrueZeal_ExtraW".Prefix();
+        public static readonly string ID = "TrueZeal_TW".Prefix();
 
         public static void Init()
         {
@@ -17,7 +17,7 @@ namespace BO157Fools.Items
             var item = NewItem<MultiCustomTriggerEffectWearable>(ID)
                 .SetBasicInformation(name, flav, desc, "TrueZeal")
                 .SetPrice(14)
-                .AddWithoutItemPools();
+                .AddToTreasure();
 
             var charBlacklist = new List<string>()
             {
