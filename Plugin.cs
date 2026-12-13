@@ -35,6 +35,7 @@ namespace BO157Fools
 
             // Items
             // KillingMachine.Init();
+            // ImaginaryGun.Init()
             // Item19.Init();
             // DeathCoin.Init();
             // TrueZeal.Init();

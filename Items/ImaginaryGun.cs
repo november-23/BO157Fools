@@ -1,0 +1,40 @@
+﻿namespace BO157Fools.Items
+{
+    public static class ImaginaryGun
+    {
+        public static readonly string ID = "ImaginaryGun_TW".Prefix();
+        public static readonly string AbilityID = "Intimidation_A".Prefix();
+
+        public static void Init()
+        {
+            var abName = "Intimidation";
+            var abDesc = "Pretend to deal 18 \"damage\" to the Opposing enemy and this party member.";
+
+            var name = "Imaginary Gun";
+            var flav = "\"Shoots imaginary bullets.\"";
+            var desc = $"Adds \"{abName}\" as an additional ability, an \"attack\" that \"deals\" \"damage\".";
+
+            var item = NewItem<BasicWearable>(ID)
+                .SetBasicInformation(name, flav, desc, "FakeGunPlaceholder")
+                .SetPrice(0)
+                .AddToTreasure();
+
+            var ab = NewAbility(AbilityID)
+                .SetBasicInformationCharacter(abName, abDesc, "AttackIcon_Intimidation")
+                .SetVisuals(Visuals.Misery, Targeting.Slot_Front.Join(Targeting.Slot_SelfSlot))
+                .SetEffects(new()
+                {
+                    Effects.GenerateEffect(SpecialDamageEffect.Create(new() { FakeDamage = true }), 18, Targeting.Slot_Front),
+                    Effects.GenerateEffect(SpecialDamageEffect.Create(new() { FakeDamage = true }), 18, Targeting.Slot_SelfSlot)
+                })
+                .SetIntents(new()
+                {
+                    TargetIntent(Targeting.Slot_Front, MiscIntents.IntentForThreaten(18)),
+                    TargetIntent(Targeting.Slot_SelfSlot, MiscIntents.IntentForThreaten(18)),
+                })
+                .CharacterAbility(Pigments.RedPurple, Pigments.RedPurple);
+
+            item.SetStaticModifiers(ExtraAbilityModifier(ab));
+        }
+    }
+}
